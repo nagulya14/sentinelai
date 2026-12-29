@@ -1,0 +1,194 @@
+[
+  {
+    "action": "signal_classified",
+    "actor": "detection_agent",
+    "connector_name": null,
+    "evidence_ids_referenced": [],
+    "hypothesis_ids_referenced": [],
+    "phase": "DETECTING",
+    "status": "completed",
+    "step_number": 1,
+    "summary": "Verdict=genuine_incident, domain=schema_data_contract_change, severity=SEV2, confidence=0.92",
+    "timestamp": "2026-12-28T20:09:44.745050Z"
+  },
+  {
+    "action": "investigation_planned",
+    "actor": "investigation_agent",
+    "connector_name": null,
+    "evidence_ids_referenced": [],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "completed",
+    "step_number": 2,
+    "summary": "Generated 3 hypothesis/es and 5 planned read-only call(s).",
+    "timestamp": "2026-12-28T20:09:44.767402Z"
+  },
+  {
+    "action": "connector_invoked",
+    "actor": "investigation_agent",
+    "connector_name": "read_application_logs",
+    "evidence_ids_referenced": [
+      "EVD-68C1E3445056",
+      "EVD-3E8E1B89B416"
+    ],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "success",
+    "step_number": 3,
+    "summary": "Connector 'read_application_logs' returned status=success (2 evidence, 0 unavailable).",
+    "timestamp": "2026-12-28T20:09:44.797988Z"
+  },
+  {
+    "action": "connector_invoked",
+    "actor": "investigation_agent",
+    "connector_name": "read_config_infra",
+    "evidence_ids_referenced": [
+      "EVD-6F10FD49B279"
+    ],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "success",
+    "step_number": 4,
+    "summary": "Connector 'read_config_infra' returned status=success (1 evidence, 0 unavailable).",
+    "timestamp": "2026-12-28T20:09:44.818715Z"
+  },
+  {
+    "action": "connector_invoked",
+    "actor": "investigation_agent",
+    "connector_name": "query_sql_readonly",
+    "evidence_ids_referenced": [
+      "EVD-347776B24CC1"
+    ],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "success",
+    "step_number": 5,
+    "summary": "Connector 'query_sql_readonly' returned status=success (1 evidence, 0 unavailable).",
+    "timestamp": "2026-12-28T20:09:44.840037Z"
+  },
+  {
+    "action": "connector_invoked",
+    "actor": "investigation_agent",
+    "connector_name": "read_git_history",
+    "evidence_ids_referenced": [
+      "EVD-A17FF81C1A3B"
+    ],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "success",
+    "step_number": 6,
+    "summary": "Connector 'read_git_history' returned status=success (1 evidence, 0 unavailable).",
+    "timestamp": "2026-12-28T20:09:44.872765Z"
+  },
+  {
+    "action": "connector_invoked",
+    "actor": "investigation_agent",
+    "connector_name": "read_gcp_readonly",
+    "evidence_ids_referenced": [],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "unavailable",
+    "step_number": 7,
+    "summary": "Connector 'read_gcp_readonly' returned status=unavailable (0 evidence, 1 unavailable).",
+    "timestamp": "2026-12-28T20:09:44.890477Z"
+  },
+  {
+    "action": "investigation_synthesized",
+    "actor": "investigation_agent",
+    "connector_name": null,
+    "evidence_ids_referenced": [
+      "EVD-68C1E3445056",
+      "EVD-3E8E1B89B416",
+      "EVD-6F10FD49B279",
+      "EVD-347776B24CC1",
+      "EVD-A17FF81C1A3B"
+    ],
+    "hypothesis_ids_referenced": [
+      "HYP-1",
+      "HYP-2",
+      "HYP-3"
+    ],
+    "phase": "INVESTIGATING",
+    "status": "completed",
+    "step_number": 8,
+    "summary": "Linked 5 evidence item(s) across 3 hypothesis/es; timeline has 7 event(s); 0 contradiction(s) preserved.",
+    "timestamp": "2026-12-28T20:09:44.890477Z"
+  },
+  {
+    "action": "diagnosis_synthesized",
+    "actor": "diagnosis_agent",
+    "connector_name": null,
+    "evidence_ids_referenced": [
+      "EVD-68C1E3445056",
+      "EVD-6F10FD49B279",
+      "EVD-347776B24CC1",
+      "EVD-A17FF81C1A3B"
+    ],
+    "hypothesis_ids_referenced": [
+      "HYP-1"
+    ],
+    "phase": "DIAGNOSING",
+    "status": "completed",
+    "step_number": 9,
+    "summary": "Status=confirmed, domain=schema_data_contract_change, confidence=0.91: Confirmed schema data contract change supported by 4 evidence item(s) across 4 independent source(s).",
+    "timestamp": "2026-12-28T20:09:44.918979Z"
+  },
+  {
+    "action": "evidence_audited",
+    "actor": "evidence_auditor",
+    "connector_name": null,
+    "evidence_ids_referenced": [
+      "EVD-68C1E3445056",
+      "EVD-6F10FD49B279",
+      "EVD-347776B24CC1",
+      "EVD-A17FF81C1A3B"
+    ],
+    "hypothesis_ids_referenced": [],
+    "phase": "AUDITING",
+    "status": "verified",
+    "step_number": 10,
+    "summary": "Overall audit outcome: VERIFIED (evidence_strength=strong, model_reported_confidence=0.91, verified=7, rejected=0, invalid_ids=0, contradictions=0, status confirmed -> confirmed).",
+    "timestamp": "2026-12-28T20:09:44.949482Z"
+  },
+  {
+    "action": "remediation_recommended",
+    "actor": "remediation_agent",
+    "connector_name": null,
+    "evidence_ids_referenced": [
+      "EVD-68C1E3445056",
+      "EVD-6F10FD49B279",
+      "EVD-347776B24CC1",
+      "EVD-A17FF81C1A3B"
+    ],
+    "hypothesis_ids_referenced": [],
+    "phase": "REMEDIATING",
+    "status": "completed",
+    "step_number": 11,
+    "summary": "Basis=confirmed_root_cause: Coordinate backward-compatible schema contract alignment or staged adapter update (advisory plan for orders-etl, warehouse-db).",
+    "timestamp": "2026-12-28T20:09:44.978548Z"
+  }
+]

@@ -1,0 +1,673 @@
+{
+  "package_id": "PKG-A257520B14CD",
+  "incident_id": "INC-DEMO-SCHEMA-DRIFT",
+  "incident_summary": "SYNTHETIC DEMO — Orders ETL Schema Contract Drift — Synthetic demonstration incident: hourly orders ETL failed with missing column order_total in parquet contract.",
+  "detection_result": {
+    "is_genuine_incident": true,
+    "is_false_positive": false,
+    "verdict": "genuine_incident",
+    "false_positive_reason": null,
+    "failure_domain": "schema_data_contract_change",
+    "severity": "SEV2",
+    "severity_criteria_applied": [
+      "SEV2: major/failure/auth/schema/5xx/SLA indicator matched"
+    ],
+    "confidence": 0.92,
+    "rationale": "Classified as schema_data_contract_change (SEV2) based on signal indicators.",
+    "affected_components": [
+      "orders-etl",
+      "warehouse-db"
+    ],
+    "supporting_signal_notes": [
+      "Matched failure keywords: ['schema', 'column', 'contract', 'parquet'].",
+      "Actionable error terms detected: ['drift', 'failed', 'missing column', 'schema']."
+    ],
+    "uncertainty_notes": [
+      "Signal also contains secondary indicators for: ['data_pipeline_failure']."
+    ]
+  },
+  "failure_domain": "schema_data_contract_change",
+  "severity": "SEV2",
+  "affected_components": [
+    "orders-etl",
+    "warehouse-db"
+  ],
+  "incident_timeline": [
+    {
+      "timestamp": "2025-12-29T00:00:00Z",
+      "timestamp_source": "evidence.original_timestamp",
+      "component": "orders_repo#commit=96babf97af10",
+      "summary": "{   \"sha\": \"96babf97af10d2c0b57782f9339df107a12b9450\",   \"branch\": \"refs/heads/main\",   \"author\": \"Demo Dev <[REDACTED_EMAIL]>\",   \"committer\": \"Demo Dev <[REDA",
+      "evidence_id": "EVD-A17FF81C1A3B",
+      "event_type": "github_repo"
+    },
+    {
+      "timestamp": "2026-12-28T20:09:44.702201Z",
+      "timestamp_source": "incident_signal.received_at",
+      "component": "sentinelai_ingestion",
+      "summary": "Incident ingested via manual",
+      "evidence_id": null,
+      "event_type": "signal_received"
+    },
+    {
+      "timestamp": "2026-12-28T20:09:44.807509Z",
+      "timestamp_source": "evidence.retrieval_timestamp",
+      "component": "pipeline_config.json",
+      "summary": "{   \"expected_column\": \"total_amount\",   \"schema_contract_version\": \"v2\" }",
+      "evidence_id": "EVD-6F10FD49B279",
+      "event_type": "config_infra"
+    },
+    {
+      "timestamp": "2026-12-28T20:09:44.826122Z",
+      "timestamp_source": "evidence.retrieval_timestamp",
+      "component": "warehouse.db#schema",
+      "summary": "{   \"tables\": [     {       \"table\": \"orders\",       \"columns\": [         {           \"cid\": 0,           \"name\": \"id\",           \"type\": \"INTEGER\",           \"",
+      "evidence_id": "EVD-347776B24CC1",
+      "event_type": "sql_database"
+    },
+    {
+      "timestamp": "2026-12-29T00:05:00Z",
+      "timestamp_source": "evidence.original_timestamp",
+      "component": "orders_etl.log#line=1",
+      "summary": "2026-12-29T00:05:00Z ERROR schema mismatch: missing column order_total in orders parquet contract",
+      "evidence_id": "EVD-68C1E3445056",
+      "event_type": "application_logs"
+    },
+    {
+      "timestamp": "2026-12-29T00:05:10Z",
+      "timestamp_source": "evidence.original_timestamp",
+      "component": "orders_etl.log#line=2",
+      "summary": "2026-12-29T00:05:10Z ERROR task orders_etl_load failed after 0 retries",
+      "evidence_id": "EVD-3E8E1B89B416",
+      "event_type": "application_logs"
+    },
+    {
+      "timestamp": "2026-12-29T00:06:00Z",
+      "timestamp_source": "incident_signal.observed_at",
+      "component": "synthetic_demo_harness",
+      "summary": "Incident signal observed: SYNTHETIC DEMO — Orders ETL Schema Contract Drift",
+      "evidence_id": null,
+      "event_type": "signal_observed"
+    }
+  ],
+  "investigation_hypotheses": [
+    {
+      "hypothesis_id": "HYP-1",
+      "title": "Primary hypothesis: schema data contract change",
+      "description": "Evaluate whether available logs, schemas, config, or history confirm schema_data_contract_change as the cause of 'SYNTHETIC DEMO — Orders ETL Schema Contract Drift'.",
+      "failure_domain": "schema_data_contract_change",
+      "status": "supported",
+      "supporting_evidence_ids": [
+        "EVD-68C1E3445056",
+        "EVD-6F10FD49B279",
+        "EVD-347776B24CC1",
+        "EVD-A17FF81C1A3B"
+      ],
+      "contradicting_evidence_ids": [],
+      "required_evidence_hints": [
+        "application_logs",
+        "config_infra",
+        "sql_database",
+        "github_repo"
+      ],
+      "evidence_to_support": [
+        "Direct error/change records linked to schema_data_contract_change",
+        "Temporal alignment prior to observed incident timestamp"
+      ],
+      "evidence_to_contradict": [
+        "Healthy/unchanged state in schema_data_contract_change-related sources",
+        "Root trigger clearly attributed to an unrelated component"
+      ],
+      "score": 0.95,
+      "reasoning": "Supported by 4 retrieved evidence item(s); no contradictions observed."
+    },
+    {
+      "hypothesis_id": "HYP-2",
+      "title": "Competing hypothesis: data pipeline failure",
+      "description": "Evaluate whether available logs, schemas, config, or history confirm data_pipeline_failure as the cause of 'SYNTHETIC DEMO — Orders ETL Schema Contract Drift'.",
+      "failure_domain": "data_pipeline_failure",
+      "status": "weakly_supported",
+      "supporting_evidence_ids": [
+        "EVD-3E8E1B89B416"
+      ],
+      "contradicting_evidence_ids": [],
+      "required_evidence_hints": [
+        "application_logs",
+        "config_infra",
+        "sql_database",
+        "github_repo"
+      ],
+      "evidence_to_support": [
+        "Direct error/change records linked to data_pipeline_failure",
+        "Temporal alignment prior to observed incident timestamp"
+      ],
+      "evidence_to_contradict": [
+        "Healthy/unchanged state in data_pipeline_failure-related sources",
+        "Root trigger clearly attributed to an unrelated component"
+      ],
+      "score": 0.6,
+      "reasoning": "Supported by 1 retrieved evidence item(s); no contradictions observed."
+    },
+    {
+      "hypothesis_id": "HYP-3",
+      "title": "Competing hypothesis: infra config change",
+      "description": "Evaluate whether available logs, schemas, config, or history confirm infra_config_change as the cause of 'SYNTHETIC DEMO — Orders ETL Schema Contract Drift'.",
+      "failure_domain": "infra_config_change",
+      "status": "open",
+      "supporting_evidence_ids": [],
+      "contradicting_evidence_ids": [],
+      "required_evidence_hints": [
+        "application_logs",
+        "config_infra",
+        "sql_database",
+        "github_repo"
+      ],
+      "evidence_to_support": [
+        "Direct error/change records linked to infra_config_change",
+        "Temporal alignment prior to observed incident timestamp"
+      ],
+      "evidence_to_contradict": [
+        "Healthy/unchanged state in infra_config_change-related sources",
+        "Root trigger clearly attributed to an unrelated component"
+      ],
+      "score": 0.1,
+      "reasoning": "Insufficient retrieved evidence to support or refute this hypothesis."
+    }
+  ],
+  "root_cause": "Confirmed schema data contract change supported by 4 evidence item(s) across 4 independent source(s).",
+  "diagnosis_status": "confirmed",
+  "causal_chain": [
+    {
+      "step_order": 1,
+      "component": "orders_etl.log#line=1",
+      "mechanism": "Evidence from application_logs",
+      "effect": "2026-12-29T00:05:00Z ERROR schema mismatch: missing column order_total in orders parquet contract",
+      "evidence_ids": [
+        "EVD-68C1E3445056"
+      ]
+    },
+    {
+      "step_order": 2,
+      "component": "pipeline_config.json",
+      "mechanism": "Evidence from config_infra",
+      "effect": "{   \"expected_column\": \"total_amount\",   \"schema_contract_version\": \"v2\" }",
+      "evidence_ids": [
+        "EVD-6F10FD49B279"
+      ]
+    },
+    {
+      "step_order": 3,
+      "component": "warehouse.db#schema",
+      "mechanism": "Evidence from sql_database",
+      "effect": "{   \"tables\": [     {       \"table\": \"orders\",       \"columns\": [         {           \"cid\": 0,           \"name\": \"id\",           \"type\": \"INTEGER\",           \"",
+      "evidence_ids": [
+        "EVD-347776B24CC1"
+      ]
+    },
+    {
+      "step_order": 4,
+      "component": "orders_repo#commit=96babf97af10",
+      "mechanism": "Evidence from github_repo",
+      "effect": "{   \"sha\": \"96babf97af10d2c0b57782f9339df107a12b9450\",   \"branch\": \"refs/heads/main\",   \"author\": \"Demo Dev <[REDACTED_EMAIL]>\",   \"committer\": \"Demo Dev <[REDA",
+      "evidence_ids": [
+        "EVD-A17FF81C1A3B"
+      ]
+    }
+  ],
+  "confidence": 0.91,
+  "confidence_and_uncertainty_explanation": "Model-reported confidence: 0.91 (NOT a statistically calibrated probability). Independent audit outcome: VERIFIED (evidence_strength=strong). Diagnosis status: confirmed (confirmed=True). Uncertainty notes: Diagnosis generated in deterministic_test_mode (no live LLM inference). | 1 evidence source(s) were unavailable during investigation.",
+  "evidence_provenance_summary": {
+    "actual_retrieved": 5
+  },
+  "supporting_evidence_ids": [
+    "EVD-68C1E3445056",
+    "EVD-6F10FD49B279",
+    "EVD-347776B24CC1",
+    "EVD-A17FF81C1A3B"
+  ],
+  "contradicting_evidence": [],
+  "missing_evidence": [
+    "Unavailable source 'gcp:cloud_logging': GCP_PROJECT_ID is not configured; live GCP integration unavailable."
+  ],
+  "recommended_remediation": {
+    "summary": "Coordinate backward-compatible schema contract alignment or staged adapter update (advisory plan for orders-etl, warehouse-db).",
+    "recommendation_basis": "confirmed_root_cause",
+    "uncertainty_banner": null,
+    "affected_services": [
+      "orders-etl",
+      "warehouse-db"
+    ],
+    "supporting_evidence_ids": [
+      "EVD-68C1E3445056",
+      "EVD-6F10FD49B279",
+      "EVD-347776B24CC1",
+      "EVD-A17FF81C1A3B"
+    ],
+    "steps": [
+      {
+        "step_order": 1,
+        "title": "Validate suspected condition in non-production",
+        "description": "Align producer/consumer column contracts in staging before promoting through change control.",
+        "rationale": "Directly addresses diagnosed schema_data_contract_change prior to any production change.",
+        "target_component": "orders-etl",
+        "supporting_evidence_ids": [
+          "EVD-68C1E3445056",
+          "EVD-6F10FD49B279",
+          "EVD-347776B24CC1",
+          "EVD-A17FF81C1A3B"
+        ],
+        "owner_role": "On-Call SRE / Service Owner",
+        "estimated_duration": "15-30 min",
+        "requires_change_window": false,
+        "advisory_only": true
+      },
+      {
+        "step_order": 2,
+        "title": "Draft human-reviewed change request",
+        "description": "Coordinate backward-compatible schema contract alignment or staged adapter update for orders-etl, warehouse-db. Follow standard peer review, CI checks, and approved deployment tooling (SentinelAI never runs changes).",
+        "rationale": "Addresses evidence-backed findings in ['EVD-68C1E3445056', 'EVD-6F10FD49B279', 'EVD-347776B24CC1'].",
+        "target_component": "orders-etl",
+        "supporting_evidence_ids": [
+          "EVD-68C1E3445056",
+          "EVD-6F10FD49B279",
+          "EVD-347776B24CC1",
+          "EVD-A17FF81C1A3B"
+        ],
+        "owner_role": "Service Owner",
+        "estimated_duration": "30-60 min",
+        "requires_change_window": true,
+        "advisory_only": true
+      },
+      {
+        "step_order": 3,
+        "title": "Monitor recovery & document post-incident learnings",
+        "description": "Verify zero schema validation errors and exact row/column parity across downstream tables.",
+        "rationale": "Confirms remediation resolved the incident without regressions.",
+        "target_component": "orders-etl",
+        "supporting_evidence_ids": [
+          "EVD-68C1E3445056",
+          "EVD-6F10FD49B279",
+          "EVD-347776B24CC1",
+          "EVD-A17FF81C1A3B"
+        ],
+        "owner_role": "On-Call SRE",
+        "estimated_duration": "15-30 min",
+        "requires_change_window": false,
+        "advisory_only": true
+      }
+    ],
+    "risk_assessment": [
+      "Temporary throughput/latency impact on orders-etl, warehouse-db during change rollout.",
+      "Incomplete mitigation if uninspected or unavailable sources hide a secondary defect.",
+      "Avoid over-permissive credential or firewall exceptions as a shortcut fix.",
+      "Confirm no secrets or PII are introduced into config diffs or logs during remediation."
+    ],
+    "operational_risks": [
+      "Temporary throughput/latency impact on orders-etl, warehouse-db during change rollout.",
+      "Incomplete mitigation if uninspected or unavailable sources hide a secondary defect."
+    ],
+    "security_risks": [
+      "Avoid over-permissive credential or firewall exceptions as a shortcut fix.",
+      "Confirm no secrets or PII are introduced into config diffs or logs during remediation."
+    ],
+    "risk_mitigations": [
+      "Use staged/canary rollout with explicit abort thresholds.",
+      "Enforce peer review and least-privilege access checks prior to execution.",
+      "Keep last-known-good configuration/release ready before starting any change."
+    ],
+    "impact_assessment": [
+      "Expected to restore nominal operation for orders-etl, warehouse-db once applied by an authorized human engineer.",
+      "Side effects: potential brief retry backlog or consumer catch-up after recovery."
+    ],
+    "pre_change_validation": [
+      "Confirm peer review sign-off and verified staging reproduction/fix.",
+      "Verify backup/snapshot or last-known-good artifact is available for rollback.",
+      "Notify downstream service owners if a change window or brief pause is required."
+    ],
+    "post_change_validation": [
+      "Verify zero schema validation errors and exact row/column parity across downstream tables.",
+      "Confirm error rates, latency, and SLA metrics remain nominal for at least 30 minutes.",
+      "Confirm no new alerts fire on dependent services."
+    ],
+    "validation_procedure": [
+      "Confirm peer review sign-off and verified staging reproduction/fix.",
+      "Verify backup/snapshot or last-known-good artifact is available for rollback.",
+      "Notify downstream service owners if a change window or brief pause is required.",
+      "Verify zero schema validation errors and exact row/column parity across downstream tables.",
+      "Confirm error rates, latency, and SLA metrics remain nominal for at least 30 minutes.",
+      "Confirm no new alerts fire on dependent services."
+    ],
+    "rollback_considerations": [
+      "Revert the reviewed change to the last-known-good release/config for orders-etl, warehouse-db.",
+      "Re-enable previous contract/adapter version if downstream consumers report incompatibilities.",
+      "Verify rollback health checks pass and escalate to incident commander if anomalies persist."
+    ],
+    "further_investigation_needed": [],
+    "execution_prohibited_notice": "SentinelAI is strictly an advisory system. It never executes remediation, modifies infrastructure, deploys code, or writes to investigated systems. Human approval records a governance decision only."
+  },
+  "risk_assessment": [
+    "Temporary throughput/latency impact on orders-etl, warehouse-db during change rollout.",
+    "Incomplete mitigation if uninspected or unavailable sources hide a secondary defect.",
+    "Avoid over-permissive credential or firewall exceptions as a shortcut fix.",
+    "Confirm no secrets or PII are introduced into config diffs or logs during remediation."
+  ],
+  "risk_mitigations": [
+    "Use staged/canary rollout with explicit abort thresholds.",
+    "Enforce peer review and least-privilege access checks prior to execution.",
+    "Keep last-known-good configuration/release ready before starting any change."
+  ],
+  "impact_assessment": [
+    "Expected to restore nominal operation for orders-etl, warehouse-db once applied by an authorized human engineer.",
+    "Side effects: potential brief retry backlog or consumer catch-up after recovery."
+  ],
+  "pre_change_validation": [
+    "Confirm peer review sign-off and verified staging reproduction/fix.",
+    "Verify backup/snapshot or last-known-good artifact is available for rollback.",
+    "Notify downstream service owners if a change window or brief pause is required."
+  ],
+  "post_change_validation": [
+    "Verify zero schema validation errors and exact row/column parity across downstream tables.",
+    "Confirm error rates, latency, and SLA metrics remain nominal for at least 30 minutes.",
+    "Confirm no new alerts fire on dependent services."
+  ],
+  "validation_procedure": [
+    "Confirm peer review sign-off and verified staging reproduction/fix.",
+    "Verify backup/snapshot or last-known-good artifact is available for rollback.",
+    "Notify downstream service owners if a change window or brief pause is required.",
+    "Verify zero schema validation errors and exact row/column parity across downstream tables.",
+    "Confirm error rates, latency, and SLA metrics remain nominal for at least 30 minutes.",
+    "Confirm no new alerts fire on dependent services."
+  ],
+  "rollback_considerations": [
+    "Revert the reviewed change to the last-known-good release/config for orders-etl, warehouse-db.",
+    "Re-enable previous contract/adapter version if downstream consumers report incompatibilities.",
+    "Verify rollback health checks pass and escalate to incident commander if anomalies persist."
+  ],
+  "human_approval_status": "pending",
+  "approval_history": [],
+  "model_and_investigation_metadata": {
+    "runtime_mode": "deterministic_test_mode",
+    "provider": "deterministic_test",
+    "model_id": "deterministic-rule-engine",
+    "model_version": "1.0.0",
+    "prompt_versions": {
+      "detection": "detection-v1.0.0",
+      "investigation": "investigation-v1.0.0",
+      "diagnosis": "diagnosis-v1.0.0",
+      "remediation": "remediation-v1.0.0"
+    },
+    "seed": 42,
+    "configuration": {
+      "temperature": 0.0,
+      "max_steps": 12,
+      "max_connector_calls": 25,
+      "max_evidence_records": 100,
+      "max_runtime_seconds": 60.0,
+      "max_model_calls": 12,
+      "max_retries": 2,
+      "total_llm_attempts": 4,
+      "successful_llm_calls": 4
+    },
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null,
+    "metrics_availability_notes": "Deterministic test mode: no live LLM invoked; token counts unavailable/not applicable.",
+    "tool_call_total": 5,
+    "external_services_queried": [
+      "application_logs",
+      "config_infra",
+      "github_repo",
+      "sql_database"
+    ],
+    "investigation_duration_seconds": 0.265
+  },
+  "audit_report": {
+    "passed": true,
+    "overall_outcome": "VERIFIED",
+    "verified_claim_count": 7,
+    "rejected_claim_count": 0,
+    "contradiction_count": 0,
+    "unreferenced_evidence_ids": [
+      "EVD-3E8E1B89B416"
+    ],
+    "missing_or_invalid_evidence_ids": [],
+    "stale_evidence_ids": [
+      "EVD-A17FF81C1A3B"
+    ],
+    "irrelevant_evidence_ids": [],
+    "provenance_breakdown": {
+      "actual_retrieved": 5
+    },
+    "timestamp_anomalies": [
+      "Future-dated evidence EVD-68C1E3445056: original_timestamp=2026-12-29T00:05:00+00:00 is after retrieval_timestamp=2026-12-28T20:09:44.775802+00:00.",
+      "Stale evidence EVD-A17FF81C1A3B: original_timestamp=2025-12-29T00:00:00+00:00 precedes incident observed_at=2026-12-29T00:06:00+00:00 by > 1 day, 0:00:00.",
+      "Future-dated evidence EVD-68C1E3445056: original_timestamp=2026-12-29T00:05:00+00:00 is after retrieval_timestamp=2026-12-28T20:09:44.775802+00:00.",
+      "Stale evidence EVD-A17FF81C1A3B: original_timestamp=2025-12-29T00:00:00+00:00 precedes incident observed_at=2026-12-29T00:06:00+00:00 by > 1 day, 0:00:00.",
+      "Future-dated evidence EVD-68C1E3445056: original_timestamp=2026-12-29T00:05:00+00:00 is after retrieval_timestamp=2026-12-28T20:09:44.775802+00:00."
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "CLM-001",
+        "claim_type": "root_cause",
+        "claim_text": "Confirmed schema data contract change supported by 4 evidence item(s) across 4 independent source(s).",
+        "referenced_evidence_ids": [
+          "EVD-68C1E3445056",
+          "EVD-6F10FD49B279",
+          "EVD-347776B24CC1",
+          "EVD-A17FF81C1A3B"
+        ],
+        "valid_evidence_ids": [
+          "EVD-68C1E3445056",
+          "EVD-6F10FD49B279",
+          "EVD-347776B24CC1",
+          "EVD-A17FF81C1A3B"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [
+          "EVD-A17FF81C1A3B"
+        ],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 4
+        },
+        "semantic_support_score": 0.825,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 3 valid, relevant, non-stale evidence item(s) across 4 source type(s)."
+      },
+      {
+        "claim_id": "CLM-002",
+        "claim_type": "causal_step",
+        "claim_text": "orders_etl.log#line=1: Evidence from application_logs -> 2026-12-29T00:05:00Z ERROR schema mismatch: missing column order_total in orders parquet contract",
+        "referenced_evidence_ids": [
+          "EVD-68C1E3445056"
+        ],
+        "valid_evidence_ids": [
+          "EVD-68C1E3445056"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 1.0,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 1 valid, relevant, non-stale evidence item(s) across 1 source type(s)."
+      },
+      {
+        "claim_id": "CLM-003",
+        "claim_type": "causal_step",
+        "claim_text": "pipeline_config.json: Evidence from config_infra -> {   \"expected_column\": \"total_amount\",   \"schema_contract_version\": \"v2\" }",
+        "referenced_evidence_ids": [
+          "EVD-6F10FD49B279"
+        ],
+        "valid_evidence_ids": [
+          "EVD-6F10FD49B279"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 0.65,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 1 valid, relevant, non-stale evidence item(s) across 1 source type(s)."
+      },
+      {
+        "claim_id": "CLM-004",
+        "claim_type": "causal_step",
+        "claim_text": "warehouse.db#schema: Evidence from sql_database -> {   \"tables\": [     {       \"table\": \"orders\",       \"columns\": [         {           \"cid\": 0,           \"name\": \"id\",           \"type\": \"INTEGER\",           \"",
+        "referenced_evidence_ids": [
+          "EVD-347776B24CC1"
+        ],
+        "valid_evidence_ids": [
+          "EVD-347776B24CC1"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 1.0,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 1 valid, relevant, non-stale evidence item(s) across 1 source type(s)."
+      },
+      {
+        "claim_id": "CLM-005",
+        "claim_type": "causal_step",
+        "claim_text": "orders_repo#commit=96babf97af10: Evidence from github_repo -> {   \"sha\": \"96babf97af10d2c0b57782f9339df107a12b9450\",   \"branch\": \"refs/heads/main\",   \"author\": \"Demo Dev <[REDACTED_EMAIL]>\",   \"committer\": \"Demo Dev <[REDA",
+        "referenced_evidence_ids": [
+          "EVD-A17FF81C1A3B"
+        ],
+        "valid_evidence_ids": [
+          "EVD-A17FF81C1A3B"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [
+          "EVD-A17FF81C1A3B"
+        ],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 1.0,
+        "outcome": "PARTIALLY_SUPPORTED",
+        "rationale": "Claim has valid support ['EVD-A17FF81C1A3B'] but issues remain: stale=['EVD-A17FF81C1A3B']."
+      },
+      {
+        "claim_id": "CLM-006",
+        "claim_type": "confirmed_finding",
+        "claim_text": "EVD-68C1E3445056: 2026-12-29T00:05:00Z ERROR schema mismatch: missing column order_total in orders parquet contract",
+        "referenced_evidence_ids": [
+          "EVD-68C1E3445056"
+        ],
+        "valid_evidence_ids": [
+          "EVD-68C1E3445056"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 1.0,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 1 valid, relevant, non-stale evidence item(s) across 1 source type(s)."
+      },
+      {
+        "claim_id": "CLM-007",
+        "claim_type": "confirmed_finding",
+        "claim_text": "EVD-6F10FD49B279: {   \"expected_column\": \"total_amount\",   \"schema_contract_version\": \"v2\" }",
+        "referenced_evidence_ids": [
+          "EVD-6F10FD49B279"
+        ],
+        "valid_evidence_ids": [
+          "EVD-6F10FD49B279"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 0.65,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 1 valid, relevant, non-stale evidence item(s) across 1 source type(s)."
+      },
+      {
+        "claim_id": "CLM-008",
+        "claim_type": "confirmed_finding",
+        "claim_text": "EVD-347776B24CC1: {   \"tables\": [     {       \"table\": \"orders\",       \"columns\": [         {           \"cid\": 0,           \"name\": \"id\",           \"type\": \"I",
+        "referenced_evidence_ids": [
+          "EVD-347776B24CC1"
+        ],
+        "valid_evidence_ids": [
+          "EVD-347776B24CC1"
+        ],
+        "invalid_evidence_ids": [],
+        "stale_evidence_ids": [],
+        "irrelevant_evidence_ids": [],
+        "contradicting_evidence_ids": [],
+        "evidence_provenance_breakdown": {
+          "actual_retrieved": 1
+        },
+        "semantic_support_score": 1.0,
+        "outcome": "VERIFIED",
+        "rationale": "Verified against 1 valid, relevant, non-stale evidence item(s) across 1 source type(s)."
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "AUDF-AF6FF85D7902",
+        "severity": "warning",
+        "claim_text": "Confirmed schema data contract change supported by 4 evidence item(s) across 4 independent source(s).",
+        "referenced_evidence_ids": [
+          "EVD-A17FF81C1A3B"
+        ],
+        "issue": "Evidence item(s) ['EVD-A17FF81C1A3B'] exceed staleness threshold (1 day, 0:00:00).",
+        "action_taken": "Downgraded claim support due to stale evidence."
+      },
+      {
+        "finding_id": "AUDF-313FA28BF569",
+        "severity": "warning",
+        "claim_text": "orders_repo#commit=96babf97af10: Evidence from github_repo -> {   \"sha\": \"96babf97af10d2c0b57782f9339df107a12b9450\",   \"branch\": \"refs/heads/main\",   \"author\": \"Demo Dev <[REDACTED_EMAIL]>\",   \"commit",
+        "referenced_evidence_ids": [
+          "EVD-A17FF81C1A3B"
+        ],
+        "issue": "Evidence item(s) ['EVD-A17FF81C1A3B'] exceed staleness threshold (1 day, 0:00:00).",
+        "action_taken": "Downgraded claim support due to stale evidence."
+      }
+    ],
+    "model_reported_confidence": 0.91,
+    "audit_evidence_strength": "strong",
+    "diagnosis_status_before_audit": "confirmed",
+    "diagnosis_status_after_audit": "confirmed",
+    "downgrade_reasons": [],
+    "causal_chain_consistent": true,
+    "confidence_disclaimer": "Model-reported confidence is not a statistically calibrated probability. Rely on independent evidence-audit outcomes and traceable evidence IDs.",
+    "summary": "Overall audit outcome: VERIFIED (evidence_strength=strong, model_reported_confidence=0.91, verified=7, rejected=0, invalid_ids=0, contradictions=0, status confirmed -> confirmed).",
+    "audited_at": "2026-12-28T20:09:44.944042Z"
+  },
+  "unavailable_sources": [
+    {
+      "source": "gcp_service",
+      "source_identifier": "gcp:cloud_logging",
+      "reason": "GCP_PROJECT_ID is not configured; live GCP integration unavailable.",
+      "checked_at": "2026-12-28T20:09:44.872765Z",
+      "diagnostic_impact": "Cannot query live GCP Cloud Logging, Monitoring, or IAM metadata. Diagnosis must rely on other available sources."
+    }
+  ],
+  "investigation_trace_reference": "submission/sample_reasoning_trace.json",
+  "package_sha256": "1487115cb0c9a15c78df8c820d104049a8659fd0330a402b46873dddf6b1be2f",
+  "advisory_only": true,
+  "generated_at": "2026-12-28T20:09:44.981254Z"
+}
